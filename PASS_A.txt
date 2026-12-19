@@ -1,0 +1,142 @@
+=== PASS_A | 22 parts | 11 groups | 2 NPCs ===
+Copy A. Changing B alone has no effect.
+Proposed RGE layout | dimensions in studs (X x Y x Z) | timing in seconds
+Standalone group names | prefix names when combining gates
+
+=== INPUTS ===
+Signal | 0 button | 1 button | Storage
+A | SET_A0 (UUID_013) | SET_A1 (UUID_015) | Bots whitelist, retained until changed
+B | SET_B0 (UUID_017) | SET_B1 (UUID_020) | Bots whitelist, retained until changed
+Read | RUN (UUID_012) | E interaction | one evaluation per press
+
+=== OUTPUTS ===
+Y (UUID_011) | 0 = red (255,0,0) | 1 = green (0,255,0) | holds until next write
+Inputs | Active path | Y
+00 | RUN > A0 > B00 | 0 / red
+01 | RUN > A0 > B01 | 0 / red
+10 | RUN > A1 > B10 | 1 / green
+11 | RUN > A1 > B11 | 1 / green
+
+=== PARTS ===
+UUID Placeholder | Kind | Role | Trigger Group | Size | Function
+UUID_001 | solid | A_FLOOR | none | 8x1x8 | Cage A floor supporting the bot.
+UUID_002 | solid | A_NORTH | none | 8x8x1 | Cage A north wall keeping the bot inside.
+UUID_003 | solid | A_SOUTH | none | 8x8x1 | Cage A south wall keeping the bot inside.
+UUID_004 | solid | A_EAST | none | 1x8x6 | Cage A east wall keeping the bot inside.
+UUID_005 | solid | A_WEST | none | 1x8x6 | Cage A west wall keeping the bot inside.
+UUID_006 | solid | B_FLOOR | none | 8x1x8 | Cage B floor supporting the bot.
+UUID_007 | solid | B_NORTH | none | 8x8x1 | Cage B north wall keeping the bot inside.
+UUID_008 | solid | B_SOUTH | none | 8x8x1 | Cage B south wall keeping the bot inside.
+UUID_009 | solid | B_EAST | none | 1x8x6 | Cage B east wall keeping the bot inside.
+UUID_010 | solid | B_WEST | none | 1x8x6 | Cage B west wall keeping the bot inside.
+UUID_011 | display | Y | none | 2x2x1 | Holds the last result. Red = 0, green = 1.
+UUID_012 | button | RUN | RUN | 1x1x1 | Press E to sample the stored inputs.
+UUID_013 | button | SET_A0 | SET_A0 | 1x1x1 | Press E to store A = 0.
+UUID_014 | sensor | A0 | A0 | 8x8x8 | Reads A = 0
+UUID_015 | button | SET_A1 | SET_A1 | 1x1x1 | Press E to store A = 1.
+UUID_016 | sensor | A1 | A1 | 8x8x8 | Reads A = 1
+UUID_017 | button | SET_B0 | SET_B0 | 1x1x1 | Press E to store B = 0.
+UUID_018 | sensor | B00 | B00 | 8x8x8 | Reads B = 0 on the A = 0 path.
+UUID_019 | sensor | B10 | B10 | 8x8x8 | Reads B = 0 on the A = 1 path.
+UUID_020 | button | SET_B1 | SET_B1 | 1x1x1 | Press E to store B = 1.
+UUID_021 | sensor | B01 | B01 | 8x8x8 | Reads B = 1 on the A = 0 path.
+UUID_022 | sensor | B11 | B11 | 8x8x8 | Reads B = 1 on the A = 1 path.
+
+=== CAGES ===
+Open top | 6x8x6 clear interior | solid floor and walls | no roof
+North/south span full width. East/west fit between them.
+Separate cage centers by at least 12 studs. Park sensors outside all NPC paths.
+CAGE_A | A_FLOOR (UUID_001), A_NORTH (UUID_002), A_SOUTH (UUID_003), A_EAST (UUID_004), A_WEST (UUID_005)
+CAGE_B | B_FLOOR (UUID_006), B_NORTH (UUID_007), B_SOUTH (UUID_008), B_EAST (UUID_009), B_WEST (UUID_010)
+
+=== NPCs ===
+NPC | Cage | Position | Behavior | Linked sensors
+BOT_A | CAGE_A | center cords for cage | stationary, alive, no patrol | A0 (UUID_014), A1 (UUID_016)
+BOT_B | CAGE_B | center cords for cage | stationary, alive, no patrol | B00 (UUID_018), B01 (UUID_021), B10 (UUID_019), B11 (UUID_022)
+
+=== INITIAL STATE ===
+Inputs = 00 | Y = 0 / red | all groups armed
+Bots enabled = A0, B00, B10 | all other sensors disabled for Bots
+Sensors = parked, non-solid, Players excluded | buttons = E only
+Read window = 2 s | sensor rearm = 3 s after overlap | RUN rearm = 4 s
+Inputs stable during read. Rearming preserves whitelist values.
+Dimensions and timing are proposed and untested in game.
+
+=== TRIGGER GROUPS ===
+
+=== 0001 | SET_A0 | UUID_013 ===
+Description | Stores one bit by allowing only the selected value to respond.
+Input       | E interaction
+Output      | A = 0 | Y unchanged
+Linked      | A0 (UUID_014), A1 (UUID_016)
+Settings    | Bots enabled = A0 | disabled = A1 | immediate rearm
+
+=== 0002 | SET_A1 | UUID_015 ===
+Description | Stores one bit by allowing only the selected value to respond.
+Input       | E interaction
+Output      | A = 1 | Y unchanged
+Linked      | A0 (UUID_014), A1 (UUID_016)
+Settings    | Bots enabled = A1 | disabled = A0 | immediate rearm
+
+=== 0003 | SET_B0 | UUID_017 ===
+Description | Both A branches share the same B value. The last digit identifies B.
+Input       | E interaction
+Output      | B = 0 | Y unchanged
+Linked      | B00 (UUID_018), B10 (UUID_019), B01 (UUID_021), B11 (UUID_022)
+Settings    | Bots enabled = B00, B10 | disabled = B01, B11 | immediate rearm
+
+=== 0004 | SET_B1 | UUID_020 ===
+Description | Both A branches share the same B value. The last digit identifies B.
+Input       | E interaction
+Output      | B = 1 | Y unchanged
+Linked      | B00 (UUID_018), B10 (UUID_019), B01 (UUID_021), B11 (UUID_022)
+Settings    | Bots enabled = B01, B11 | disabled = B00, B10 | immediate rearm
+
+=== 0005 | RUN | UUID_012 ===
+Description | The enabled A sensor selects the active path. RUN owns cleanup for every sensor.
+Input       | E interaction | A, B stored
+Output      | A0 and A1 at BOT_A | all sensors parked at end of read window
+Linked      | A0 (UUID_014), A1 (UUID_016), B00 (UUID_018), B01 (UUID_021), B10 (UUID_019), B11 (UUID_022)
+Settings    | CAGE_A destination = center cords for cage | park at 2 s | rearm at 4 s
+
+=== 0006 | A0 | UUID_014 ===
+Description | Only this pair samples B. B = 0 gives 0 / red, B = 1 gives 0 / red.
+Input       | BOT_A overlap | A = 0
+Output      | B00 and B01 at BOT_B | Y unchanged
+Linked      | CAGE_A, BOT_A, CAGE_B, BOT_B, B00 (UUID_018), B01 (UUID_021)
+Settings    | CAGE_B destination = center cords for cage | rearm after 3 s
+
+=== 0007 | A1 | UUID_016 ===
+Description | Only this pair samples B. B = 0 gives 1 / green, B = 1 gives 1 / green.
+Input       | BOT_A overlap | A = 1
+Output      | B10 and B11 at BOT_B | Y unchanged
+Linked      | CAGE_A, BOT_A, CAGE_B, BOT_B, B10 (UUID_019), B11 (UUID_022)
+Settings    | CAGE_B destination = center cords for cage | rearm after 3 s
+
+=== 0008 | B00 | UUID_018 ===
+Description | A0 selects the pair. The B whitelist selects this output.
+Input       | BOT_B overlap | A = 0, B = 0
+Output      | Y = 0 / red
+Linked      | CAGE_B, BOT_B, Y (UUID_011)
+Settings    | Bots controlled by SET_B0 | rearm after 3 s
+
+=== 0009 | B01 | UUID_021 ===
+Description | A0 selects the pair. The B whitelist selects this output.
+Input       | BOT_B overlap | A = 0, B = 1
+Output      | Y = 0 / red
+Linked      | CAGE_B, BOT_B, Y (UUID_011)
+Settings    | Bots controlled by SET_B1 | rearm after 3 s
+
+=== 0010 | B10 | UUID_019 ===
+Description | A1 selects the pair. The B whitelist selects this output.
+Input       | BOT_B overlap | A = 1, B = 0
+Output      | Y = 1 / green
+Linked      | CAGE_B, BOT_B, Y (UUID_011)
+Settings    | Bots controlled by SET_B0 | rearm after 3 s
+
+=== 0011 | B11 | UUID_022 ===
+Description | A1 selects the pair. The B whitelist selects this output.
+Input       | BOT_B overlap | A = 1, B = 1
+Output      | Y = 1 / green
+Linked      | CAGE_B, BOT_B, Y (UUID_011)
+Settings    | Bots controlled by SET_B1 | rearm after 3 s

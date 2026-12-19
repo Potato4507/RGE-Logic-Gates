@@ -1,0 +1,84 @@
+=== NOT | 11 parts | 5 groups | 1 NPCs ===
+Invert A.
+Proposed RGE layout | dimensions in studs (X x Y x Z) | timing in seconds
+Standalone group names | prefix names when combining gates
+
+=== INPUTS ===
+Signal | 0 button | 1 button | Storage
+A | SET_A0 (UUID_008) | SET_A1 (UUID_010) | Bots whitelist, retained until changed
+Read | RUN (UUID_007) | E interaction | one evaluation per press
+
+=== OUTPUTS ===
+Y (UUID_006) | 0 = red (255,0,0) | 1 = green (0,255,0) | holds until next write
+Inputs | Active path | Y
+0 | RUN > A0 | 1 / green
+1 | RUN > A1 | 0 / red
+
+=== PARTS ===
+UUID Placeholder | Kind | Role | Trigger Group | Size | Function
+UUID_001 | solid | A_FLOOR | none | 8x1x8 | Cage A floor supporting the bot.
+UUID_002 | solid | A_NORTH | none | 8x8x1 | Cage A north wall keeping the bot inside.
+UUID_003 | solid | A_SOUTH | none | 8x8x1 | Cage A south wall keeping the bot inside.
+UUID_004 | solid | A_EAST | none | 1x8x6 | Cage A east wall keeping the bot inside.
+UUID_005 | solid | A_WEST | none | 1x8x6 | Cage A west wall keeping the bot inside.
+UUID_006 | display | Y | none | 2x2x1 | Holds the last result. Red = 0, green = 1.
+UUID_007 | button | RUN | RUN | 1x1x1 | Press E to sample the stored inputs.
+UUID_008 | button | SET_A0 | SET_A0 | 1x1x1 | Press E to store A = 0.
+UUID_009 | sensor | A0 | A0 | 8x8x8 | Reads A = 0
+UUID_010 | button | SET_A1 | SET_A1 | 1x1x1 | Press E to store A = 1.
+UUID_011 | sensor | A1 | A1 | 8x8x8 | Reads A = 1
+
+=== CAGES ===
+Open top | 6x8x6 clear interior | solid floor and walls | no roof
+North/south span full width. East/west fit between them.
+Separate cage centers by at least 12 studs. Park sensors outside all NPC paths.
+CAGE_A | A_FLOOR (UUID_001), A_NORTH (UUID_002), A_SOUTH (UUID_003), A_EAST (UUID_004), A_WEST (UUID_005)
+
+=== NPCs ===
+NPC | Cage | Position | Behavior | Linked sensors
+BOT_A | CAGE_A | center cords for cage | stationary, alive, no patrol | A0 (UUID_009), A1 (UUID_011)
+
+=== INITIAL STATE ===
+Inputs = 0 | Y = 1 / green | all groups armed
+Bots enabled = A0 | all other sensors disabled for Bots
+Sensors = parked, non-solid, Players excluded | buttons = E only
+Read window = 2 s | sensor rearm = 3 s after overlap | RUN rearm = 4 s
+Inputs stable during read. Rearming preserves whitelist values.
+Dimensions and timing are proposed and untested in game.
+
+=== TRIGGER GROUPS ===
+
+=== 0001 | SET_A0 | UUID_008 ===
+Description | Stores one bit by allowing only the selected value to respond.
+Input       | E interaction
+Output      | A = 0 | Y unchanged
+Linked      | A0 (UUID_009), A1 (UUID_011)
+Settings    | Bots enabled = A0 | disabled = A1 | immediate rearm
+
+=== 0002 | SET_A1 | UUID_010 ===
+Description | Stores one bit by allowing only the selected value to respond.
+Input       | E interaction
+Output      | A = 1 | Y unchanged
+Linked      | A0 (UUID_009), A1 (UUID_011)
+Settings    | Bots enabled = A1 | disabled = A0 | immediate rearm
+
+=== 0003 | RUN | UUID_007 ===
+Description | The enabled A sensor selects the active path. RUN owns cleanup for every sensor.
+Input       | E interaction | A stored
+Output      | A0 and A1 at BOT_A | all sensors parked at end of read window
+Linked      | A0 (UUID_009), A1 (UUID_011)
+Settings    | CAGE_A destination = center cords for cage | park at 2 s | rearm at 4 s
+
+=== 0004 | A0 | UUID_009 ===
+Description | The A whitelist selects this output directly.
+Input       | BOT_A overlap | A = 0
+Output      | Y = 1 / green
+Linked      | CAGE_A, BOT_A, Y (UUID_006)
+Settings    | Bots controlled by SET_A0 | rearm after 3 s
+
+=== 0005 | A1 | UUID_011 ===
+Description | The A whitelist selects this output directly.
+Input       | BOT_A overlap | A = 1
+Output      | Y = 0 / red
+Linked      | CAGE_A, BOT_A, Y (UUID_006)
+Settings    | Bots controlled by SET_A1 | rearm after 3 s
