@@ -8,7 +8,7 @@ Each file contains the complete build, including parts, NPC placement, initial s
 
 | Family | Builds |
 | --- | --- |
-| One input | [BUFFER](BUFFER.txt) · [NOT](NOT.txt) |
+| One input | [BUFFER](builds/logic1/BUFFER.txt) · [NOT](builds/logic1/NOT.txt) |
 | Two inputs | [All 16 Boolean functions](#two-input-truth-table) |
 | Three inputs | [AND3](builds/logic3/AND3.txt) · [OR3](builds/logic3/OR3.txt) · [NAND3](builds/logic3/NAND3.txt) · [NOR3](builds/logic3/NOR3.txt) · [XOR3](builds/logic3/XOR3.txt) · [XNOR3](builds/logic3/XNOR3.txt) · [MAJORITY3](builds/logic3/MAJORITY3.txt) · [MINORITY3](builds/logic3/MINORITY3.txt) · [ALL EQUAL3](builds/logic3/ALL_EQUAL3.txt) · [MIXED3](builds/logic3/MIXED3.txt) · [EXACTLY 1 OF 3](builds/logic3/EXACTLY_1_OF_3.txt) · [EXACTLY 2 OF 3](builds/logic3/EXACTLY_2_OF_3.txt) |
 | Four inputs | [AND4](builds/logic4/AND4.txt) · [OR4](builds/logic4/OR4.txt) · [NAND4](builds/logic4/NAND4.txt) · [NOR4](builds/logic4/NOR4.txt) · [XOR4](builds/logic4/XOR4.txt) · [XNOR4](builds/logic4/XNOR4.txt) · [MAJORITY4](builds/logic4/MAJORITY4.txt) · [MINORITY4](builds/logic4/MINORITY4.txt) · [ALL EQUAL4](builds/logic4/ALL_EQUAL4.txt) · [MIXED4](builds/logic4/MIXED4.txt) · [EXACTLY 1 OF 4](builds/logic4/EXACTLY_1_OF_4.txt) · [EXACTLY 2 OF 4](builds/logic4/EXACTLY_2_OF_4.txt) · [EXACTLY 3 OF 4](builds/logic4/EXACTLY_3_OF_4.txt) |
@@ -37,19 +37,19 @@ Columns show A followed by B. Each gate name links to the complete build.
 
 | Gate | Green when | 00 | 01 | 10 | 11 |
 | --- | --- | :---: | :---: | :---: | :---: |
-| [AND](AND.txt) | Both inputs are on | 0 | 0 | 0 | 1 |
-| [OR](OR.txt) | At least one is on | 0 | 1 | 1 | 1 |
-| [XOR](XOR.txt) | Exactly one is on | 0 | 1 | 1 | 0 |
-| [NAND](NAND.txt) | At least one is off | 1 | 1 | 1 | 0 |
-| [NOR](NOR.txt) | Both are off | 1 | 0 | 0 | 0 |
-| [XNOR](XNOR.txt) | The inputs match | 1 | 0 | 0 | 1 |
-| [A AND NOT B](A_AND_NOT_B.txt) | Only A is on | 0 | 0 | 1 | 0 |
-| [A IMPLIES B](A_IMPLIES_B.txt) | A is off or B is on | 1 | 1 | 0 | 1 |
-| [B IMPLIES A](B_IMPLIES_A.txt) | B is off or A is on | 1 | 0 | 1 | 1 |
-| [FALSE](FALSE.txt) | Never | 0 | 0 | 0 | 0 |
-| [NOT A](NOT_A.txt) | A is off | 1 | 1 | 0 | 0 |
-| [NOT A AND B](NOT_A_AND_B.txt) | Only B is on | 0 | 1 | 0 | 0 |
-| [NOT B](NOT_B.txt) | B is off | 1 | 0 | 1 | 0 |
-| [PASS A](PASS_A.txt) | A is on | 0 | 0 | 1 | 1 |
-| [PASS B](PASS_B.txt) | B is on | 0 | 1 | 0 | 1 |
-| [TRUE](TRUE.txt) | Always | 1 | 1 | 1 | 1 |
+| [AND](builds/logic2/AND.txt) | Both inputs are on | 0 | 0 | 0 | 1 |
+| [OR](builds/logic2/OR.txt) | At least one is on | 0 | 1 | 1 | 1 |
+| [XOR](builds/logic2/XOR.txt) | Exactly one is on | 0 | 1 | 1 | 0 |
+| [NAND](builds/logic2/NAND.txt) | At least one is off | 1 | 1 | 1 | 0 |
+| [NOR](builds/logic2/NOR.txt) | Both are off | 1 | 0 | 0 | 0 |
+| [XNOR](builds/logic2/XNOR.txt) | The inputs match | 1 | 0 | 0 | 1 |
+| [A AND NOT B](builds/logic2/A_AND_NOT_B.txt) | Only A is on | 0 | 0 | 1 | 0 |
+| [A IMPLIES B](builds/logic2/A_IMPLIES_B.txt) | A is off or B is on | 1 | 1 | 0 | 1 |
+| [B IMPLIES A](builds/logic2/B_IMPLIES_A.txt) | B is off or A is on | 1 | 0 | 1 | 1 |
+| [FALSE](builds/logic2/FALSE.txt) | Never | 0 | 0 | 0 | 0 |
+| [NOT A](builds/logic2/NOT_A.txt) | A is off | 1 | 1 | 0 | 0 |
+| [NOT A AND B](builds/logic2/NOT_A_AND_B.txt) | Only B is on | 0 | 1 | 0 | 0 |
+| [NOT B](builds/logic2/NOT_B.txt) | B is off | 1 | 0 | 1 | 0 |
+| [PASS A](builds/logic2/PASS_A.txt) | A is on | 0 | 0 | 1 | 1 |
+| [PASS B](builds/logic2/PASS_B.txt) | B is on | 0 | 1 | 0 | 1 |
+| [TRUE](builds/logic2/TRUE.txt) | Always | 1 | 1 | 1 | 1 |
