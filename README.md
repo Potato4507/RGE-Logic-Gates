@@ -1,6 +1,6 @@
 # RGE Logic Gates
 
-I built seven working logic gates in Blackhawk Rescue Mission 5 using only native RGE triggers and NPCs. Each gate stores its inputs in bot whitelists. Pressing RUN moves sensors over stationary bots, and the trigger that fires sets the output display to red (0) or green (1). No scripts are required.
+I built these working logic gates in Blackhawk Rescue Mission 5 using only native RGE triggers and NPCs. Each gate stores its inputs in bot whitelists. Pressing RUN moves sensors over stationary bots, and the trigger that fires sets the output display to red (0) or green (1). No scripts are required.
 
 **Start with [NOT](NOT.txt).** It takes one bot and five trigger groups to see how a stored bit becomes a color on a display. Once that works, try [XOR](XOR.txt) to see how a second input selects the result.
 
@@ -8,7 +8,7 @@ I built seven working logic gates in Blackhawk Rescue Mission 5 using only nativ
 
 ## Pick a gate
 
-Click a gate for its parts, cage layout, NPC placement, initial settings and trigger groups. **Green means 1. Red means 0.** The column headings give the inputs in A, B order.
+The guides cover two single-input gates and all 16 two-input Boolean functions. Click a gate for its parts, cage layout, NPC placement, initial settings and trigger groups. **Green means 1. Red means 0.** The column headings give the inputs in A, B order.
 
 | Gate | Green when | 00 | 01 | 10 | 11 |
 | --- | --- | :---: | :---: | :---: | :---: |
@@ -18,12 +18,22 @@ Click a gate for its parts, cage layout, NPC placement, initial settings and tri
 | [NAND](NAND.txt) | At least one is off | 1 | 1 | 1 | 0 |
 | [NOR](NOR.txt) | Both are off | 1 | 0 | 0 | 0 |
 | [XNOR](XNOR.txt) | The inputs match | 1 | 0 | 0 | 1 |
+| [A AND NOT B](A_AND_NOT_B.txt) | Only A is on | 0 | 0 | 1 | 0 |
+| [A IMPLIES B](A_IMPLIES_B.txt) | A is off or B is on | 1 | 1 | 0 | 1 |
+| [B IMPLIES A](B_IMPLIES_A.txt) | B is off or A is on | 1 | 0 | 1 | 1 |
+| [FALSE](FALSE.txt) | Never | 0 | 0 | 0 | 0 |
+| [NOT A](NOT_A.txt) | A is off | 1 | 1 | 0 | 0 |
+| [NOT A AND B](NOT_A_AND_B.txt) | Only B is on | 0 | 1 | 0 | 0 |
+| [NOT B](NOT_B.txt) | B is off | 1 | 0 | 1 | 0 |
+| [PASS A](PASS_A.txt) | A is on | 0 | 0 | 1 | 1 |
+| [PASS B](PASS_B.txt) | B is on | 0 | 1 | 0 | 1 |
+| [TRUE](TRUE.txt) | Always | 1 | 1 | 1 | 1 |
 
-[NOT](NOT.txt) has one input. A = 0 gives green and A = 1 gives red.
+[BUFFER](BUFFER.txt) copies its input. [NOT](NOT.txt) has one input. A = 0 gives green and A = 1 gives red.
 
 | Build | Parts | Trigger groups | NPCs |
 | --- | ---: | ---: | ---: |
-| NOT | 11 | 5 | 1 |
+| BUFFER or NOT | 11 | 5 | 1 |
 | Each two-input gate | 22 | 11 | 2 |
 
 ## Build and test NOT

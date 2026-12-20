@@ -1,6 +1,6 @@
 === B_IMPLIES_A | 22 parts | 11 groups | 2 NPCs ===
 If B is on, A must also be on. Only 01 fails.
-Proposed RGE layout | dimensions in studs (X x Y x Z) | timing in seconds
+RGE build guide | dimensions in studs (X x Y x Z) | timing in seconds
 Standalone group names | prefix names when combining gates
 
 === INPUTS ===
@@ -60,7 +60,7 @@ Bots enabled = A0, B00, B10 | all other sensors disabled for Bots
 Sensors = parked, non-solid, Players excluded | buttons = E only
 Read window = 2 s | sensor rearm = 3 s after overlap | RUN rearm = 4 s
 Inputs stable during read. Rearming preserves whitelist values.
-Dimensions and timing are proposed and untested in game.
+Adjust dimensions and timing for your map. Check sensor overlap and rearm time on your server.
 
 === TRIGGER GROUPS ===
 
