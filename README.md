@@ -1,14 +1,39 @@
 # RGE Logic Gates
 
-I built these working logic gates in Blackhawk Rescue Mission 5 using only native RGE triggers and NPCs. Each gate stores its inputs in bot whitelists. Pressing RUN moves sensors over stationary bots, and the trigger that fires sets the output display to red (0) or green (1). No scripts are required.
+63 standalone builds for **Blackhawk Rescue Mission 5**. The collection covers Boolean gates, signal routing, binary arithmetic and code conversion using native RGE triggers and NPCs. No scripts are required.
 
-**Start with [NOT](NOT.txt).** It takes one bot and five trigger groups to see how a stored bit becomes a color on a display. Once that works, try [XOR](XOR.txt) to see how a second input selects the result.
+Each file contains the complete build, including parts, NPC placement, initial settings, trigger groups and a truth table. Choose any build independently.
 
-**Building on your map** — Each file lists the parts, trigger groups and settings for one gate. Substitute your own UUIDs and cage coordinates. Use the listed dimensions and delays as starting values, then check that the sensors overlap and rearm reliably on your server.
+## Build directory
 
-## Pick a gate
+| Family | Builds |
+| --- | --- |
+| One input | [BUFFER](BUFFER.txt) · [NOT](NOT.txt) |
+| Two inputs | [All 16 Boolean functions](#two-input-truth-table) |
+| Three inputs | [AND3](builds/logic3/AND3.txt) · [OR3](builds/logic3/OR3.txt) · [NAND3](builds/logic3/NAND3.txt) · [NOR3](builds/logic3/NOR3.txt) · [XOR3](builds/logic3/XOR3.txt) · [XNOR3](builds/logic3/XNOR3.txt) · [MAJORITY3](builds/logic3/MAJORITY3.txt) · [MINORITY3](builds/logic3/MINORITY3.txt) · [ALL EQUAL3](builds/logic3/ALL_EQUAL3.txt) · [MIXED3](builds/logic3/MIXED3.txt) · [EXACTLY 1 OF 3](builds/logic3/EXACTLY_1_OF_3.txt) · [EXACTLY 2 OF 3](builds/logic3/EXACTLY_2_OF_3.txt) |
+| Four inputs | [AND4](builds/logic4/AND4.txt) · [OR4](builds/logic4/OR4.txt) · [NAND4](builds/logic4/NAND4.txt) · [NOR4](builds/logic4/NOR4.txt) · [XOR4](builds/logic4/XOR4.txt) · [XNOR4](builds/logic4/XNOR4.txt) · [MAJORITY4](builds/logic4/MAJORITY4.txt) · [MINORITY4](builds/logic4/MINORITY4.txt) · [ALL EQUAL4](builds/logic4/ALL_EQUAL4.txt) · [MIXED4](builds/logic4/MIXED4.txt) · [EXACTLY 1 OF 4](builds/logic4/EXACTLY_1_OF_4.txt) · [EXACTLY 2 OF 4](builds/logic4/EXACTLY_2_OF_4.txt) · [EXACTLY 3 OF 4](builds/logic4/EXACTLY_3_OF_4.txt) |
+| Routing and conversion | [MUX 2 TO 1](builds/routing/MUX_2_TO_1.txt) · [DEMUX 1 TO 2](builds/routing/DEMUX_1_TO_2.txt) · [DECODER 2 TO 4](builds/routing/DECODER_2_TO_4.txt) · [DECODER 3 TO 8](builds/routing/DECODER_3_TO_8.txt) · [PRIORITY ENCODER](builds/routing/PRIORITY_ENCODER.txt) · [BINARY TO GRAY](builds/routing/BINARY_TO_GRAY.txt) · [GRAY TO BINARY](builds/routing/GRAY_TO_BINARY.txt) |
+| Arithmetic and comparison | [HALF ADDER](builds/arithmetic/HALF_ADDER.txt) · [HALF SUBTRACTOR](builds/arithmetic/HALF_SUBTRACTOR.txt) · [FULL ADDER](builds/arithmetic/FULL_ADDER.txt) · [FULL SUBTRACTOR](builds/arithmetic/FULL_SUBTRACTOR.txt) · [COMPARE 1 BIT](builds/arithmetic/COMPARE_1_BIT.txt) · [COMPARE 2 BIT](builds/arithmetic/COMPARE_2_BIT.txt) · [ADD 2 BIT](builds/arithmetic/ADD_2_BIT.txt) · [MULTIPLY 2 BIT](builds/arithmetic/MULTIPLY_2_BIT.txt) · [POPCOUNT 4](builds/arithmetic/POPCOUNT_4.txt) |
+| Compound gates | [AOI21](builds/compound/AOI21.txt) · [OAI21](builds/compound/OAI21.txt) · [AOI22](builds/compound/AOI22.txt) · [OAI22](builds/compound/OAI22.txt) |
+| Custom logic | [All 256 three-input output patterns](LUT3.md) |
 
-The guides cover two single-input gates and all 16 two-input Boolean functions. Click a gate for its parts, cage layout, NPC placement, initial settings and trigger groups. **Green means 1. Red means 0.** The column headings give the inputs in A, B order.
+## How it works
+
+**SET stores a bit. RUN reads it.** Each SET button changes which sensors accept bots. The input stays stored until another SET button changes it. The displays hold the last result between reads.
+
+RUN moves the first sensor pair over a stationary NPC. The enabled sensor selects the next pair. Each stage adds one bit to the path, so the final sensor name records the complete input. For example, `C101` means A = 1, B = 0 and C = 1. That group writes every output for the row. Green represents 1 and red represents 0.
+
+## Reading a build file
+
+- **Inputs and outputs** give the signal order. Read multi-bit results left to right in the order printed above the truth table.
+- **Parts and cages** use studs. Replace UUID placeholders with your map's references. Prefix names when combining copies.
+- **Initial state and trigger groups** define the whitelists, destinations and delays. Keep inputs stable during a read and let the sensors park and rearm before the next one.
+
+The 45 builds in [builds](builds/) were checked offline against their truth tables across 500 input combinations. Their placement and timing have yet to be verified in game.
+
+## Two-input truth table
+
+Columns show A followed by B. Each gate name links to the complete build.
 
 | Gate | Green when | 00 | 01 | 10 | 11 |
 | --- | --- | :---: | :---: | :---: | :---: |
@@ -28,48 +53,3 @@ The guides cover two single-input gates and all 16 two-input Boolean functions. 
 | [PASS A](PASS_A.txt) | A is on | 0 | 0 | 1 | 1 |
 | [PASS B](PASS_B.txt) | B is on | 0 | 1 | 0 | 1 |
 | [TRUE](TRUE.txt) | Always | 1 | 1 | 1 | 1 |
-
-[BUFFER](BUFFER.txt) copies its input. [NOT](NOT.txt) has one input. A = 0 gives green and A = 1 gives red.
-
-| Build | Parts | Trigger groups | NPCs |
-| --- | ---: | ---: | ---: |
-| BUFFER or NOT | 11 | 5 | 1 |
-| Each two-input gate | 22 | 11 | 2 |
-
-## Build and test NOT
-
-1. **Place the bot.** Use the floor and four walls in [NOT.txt](NOT.txt) to make an open cage. Keep `BOT_A` alive and stationary at its center. Record the center coordinates.
-2. **Add the controls.** Make three E-interaction buttons named `SET_A0`, `SET_A1` and `RUN`. Add the output display `Y` and set it to green.
-3. **Set up the sensors.** Park two non-solid 8 × 8 × 8 sensors away from NPC paths. Exclude players from both. Enable Bots on `A0` only. This stores zero.
-4. **Wire the five groups.** Follow groups 0001–0005 in the file. Each SET button enables Bots on its matching sensor and disables Bots on the other. RUN moves both sensors onto the bot. Only the enabled sensor should fire. Have `A0` turn Y green and `A1` turn it red.
-5. **Configure cleanup.** RUN parks both sensors after 2 seconds and rearms after 4 seconds. Each sensor rearms 3 seconds after overlap. Preserve the whitelist settings through rearming.
-
-### First test
-
-Press E on `SET_A1`. **Y should stay green** because SET only changes the stored input. Press E on `RUN` and watch Y turn red. Leave the input alone during the read.
-
-Once RUN and the sensors have rearmed, press RUN again. Y should stay red. Then set A to 0 and run again after rearming. Y should turn green. Starting with A = 1 makes a failed first read easy to spot because the display starts green.
-
-## How two inputs work
-
-Every two-input gate uses the same selection process. The four final trigger groups determine which truth table it implements.
-
-Take [XOR](XOR.txt) with **A = 1 and B = 0**.
-
-1. `SET_A1` enables `A1` and disables `A0`.
-2. `SET_B0` enables `B00` and `B10`. It disables `B01` and `B11`. The first digit identifies the A branch and the second stores B.
-3. RUN moves both A sensors onto `BOT_A`. Only `A1` fires, so only `B10` and `B11` move onto `BOT_B`.
-4. Of that pair, only `B10` accepts bots. It writes green to Y because the inputs differ.
-
-Now change B to 1 and run again after rearming. The same A branch moves the same pair, but this time `B11` fires and writes red.
-
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| Y never changes | Try an input that should flip the current color. Check that RUN moves the sensors to the actual cage center and that the bot is alive. |
-| Two groups write conflicting colors | Allow Bots on exactly one A sensor and one B sensor per branch. Keep cage centers at least 12 studs apart. |
-| The first read works and the next fails | Check that RUN parks every sensor, including the B sensors. Allow the last sensor to rearm before reading again. |
-| A second gate changes the first | Give each copy a unique prefix and update every linked reference. The files reuse standalone names and UUID placeholders. |
-
-When reporting a problem, include the gate, the buttons pressed in order, the expected and observed colors, and the last trigger group that fired.

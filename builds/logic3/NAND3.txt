@@ -1,0 +1,228 @@
+=== NAND3 | 37 parts | 21 groups | 3 NPCs ===
+Y is green when the following condition holds. At least one input is off.
+RGE build guide | studs (X x Y x Z) | seconds | prefix names when combining builds
+
+=== INPUTS ===
+Signal | 0 button | 1 button
+A | SET_A0 (UUID_018) | SET_A1 (UUID_019)
+B | SET_B0 (UUID_020) | SET_B1 (UUID_021)
+C | SET_C0 (UUID_022) | SET_C1 (UUID_023)
+Read | RUN (UUID_017) | press E after setting inputs
+
+=== OUTPUTS ===
+Y (UUID_016) | 0 = red (255,0,0) | 1 = green (0,255,0)
+ABC | Active path | Y (left to right)
+000 | RUN > A0 > B00 > C000 | 1
+001 | RUN > A0 > B00 > C001 | 1
+010 | RUN > A0 > B01 > C010 | 1
+011 | RUN > A0 > B01 > C011 | 1
+100 | RUN > A1 > B10 > C100 | 1
+101 | RUN > A1 > B10 > C101 | 1
+110 | RUN > A1 > B11 > C110 | 1
+111 | RUN > A1 > B11 > C111 | 0
+
+=== PARTS ===
+UUID Placeholder | Kind | Role | Trigger Group | Size | Function
+UUID_001 | solid | A_FLOOR | none | 8x1x8 | Center offset (0,-4.5,0)
+UUID_002 | solid | A_NORTH | none | 8x8x1 | Center offset (0,0,-3.5)
+UUID_003 | solid | A_SOUTH | none | 8x8x1 | Center offset (0,0,3.5)
+UUID_004 | solid | A_EAST | none | 1x8x6 | Center offset (3.5,0,0)
+UUID_005 | solid | A_WEST | none | 1x8x6 | Center offset (-3.5,0,0)
+UUID_006 | solid | B_FLOOR | none | 8x1x8 | Center offset (0,-4.5,0)
+UUID_007 | solid | B_NORTH | none | 8x8x1 | Center offset (0,0,-3.5)
+UUID_008 | solid | B_SOUTH | none | 8x8x1 | Center offset (0,0,3.5)
+UUID_009 | solid | B_EAST | none | 1x8x6 | Center offset (3.5,0,0)
+UUID_010 | solid | B_WEST | none | 1x8x6 | Center offset (-3.5,0,0)
+UUID_011 | solid | C_FLOOR | none | 8x1x8 | Center offset (0,-4.5,0)
+UUID_012 | solid | C_NORTH | none | 8x8x1 | Center offset (0,0,-3.5)
+UUID_013 | solid | C_SOUTH | none | 8x8x1 | Center offset (0,0,3.5)
+UUID_014 | solid | C_EAST | none | 1x8x6 | Center offset (3.5,0,0)
+UUID_015 | solid | C_WEST | none | 1x8x6 | Center offset (-3.5,0,0)
+UUID_016 | display | Y | none | 2x2x1 | Holds Y until next read
+UUID_017 | button | RUN | RUN | 1x1x1 | E interaction
+UUID_018 | button | SET_A0 | SET_A0 | 1x1x1 | E interaction
+UUID_019 | button | SET_A1 | SET_A1 | 1x1x1 | E interaction
+UUID_020 | button | SET_B0 | SET_B0 | 1x1x1 | E interaction
+UUID_021 | button | SET_B1 | SET_B1 | 1x1x1 | E interaction
+UUID_022 | button | SET_C0 | SET_C0 | 1x1x1 | E interaction
+UUID_023 | button | SET_C1 | SET_C1 | 1x1x1 | E interaction
+UUID_024 | sensor | A0 | A0 | 8x8x8 | Non-solid | park at origin + (0,16,0)
+UUID_025 | sensor | A1 | A1 | 8x8x8 | Non-solid | park at origin + (0,28,0)
+UUID_026 | sensor | B00 | B00 | 8x8x8 | Non-solid | park at origin + (16,16,0)
+UUID_027 | sensor | B01 | B01 | 8x8x8 | Non-solid | park at origin + (16,28,0)
+UUID_028 | sensor | B10 | B10 | 8x8x8 | Non-solid | park at origin + (16,40,0)
+UUID_029 | sensor | B11 | B11 | 8x8x8 | Non-solid | park at origin + (16,52,0)
+UUID_030 | sensor | C000 | C000 | 8x8x8 | Non-solid | park at origin + (32,16,0)
+UUID_031 | sensor | C001 | C001 | 8x8x8 | Non-solid | park at origin + (32,28,0)
+UUID_032 | sensor | C010 | C010 | 8x8x8 | Non-solid | park at origin + (32,40,0)
+UUID_033 | sensor | C011 | C011 | 8x8x8 | Non-solid | park at origin + (32,52,0)
+UUID_034 | sensor | C100 | C100 | 8x8x8 | Non-solid | park at origin + (32,64,0)
+UUID_035 | sensor | C101 | C101 | 8x8x8 | Non-solid | park at origin + (32,76,0)
+UUID_036 | sensor | C110 | C110 | 8x8x8 | Non-solid | park at origin + (32,88,0)
+UUID_037 | sensor | C111 | C111 | 8x8x8 | Non-solid | park at origin + (32,100,0)
+
+=== CAGES ===
+Choose an open origin at the center of cage A. Wall and floor offsets are relative to each cage center. Keep the parking positions clear of bots. Place buttons and displays within reach outside the cages.
+CAGE_A | center = origin + (0,0,0) | A_FLOOR (UUID_001), A_NORTH (UUID_002), A_SOUTH (UUID_003), A_EAST (UUID_004), A_WEST (UUID_005)
+CAGE_B | center = origin + (16,0,0) | B_FLOOR (UUID_006), B_NORTH (UUID_007), B_SOUTH (UUID_008), B_EAST (UUID_009), B_WEST (UUID_010)
+CAGE_C | center = origin + (32,0,0) | C_FLOOR (UUID_011), C_NORTH (UUID_012), C_SOUTH (UUID_013), C_EAST (UUID_014), C_WEST (UUID_015)
+
+=== NPCs ===
+BOT_A | CAGE_A center | stationary, alive, no patrol | A0, A1
+BOT_B | CAGE_B center | stationary, alive, no patrol | B00, B01, B10, B11
+BOT_C | CAGE_C center | stationary, alive, no patrol | C000, C001, C010, C011, C100, C101, C110, C111
+
+=== INITIAL STATE ===
+All inputs zero | Y = 1 / green
+Bots enabled = A0, B00, B10, C000, C010, C100, C110 | disabled on all other sensors
+Exclude Players from sensors. Start parked with groups armed. Move sensor pairs directly to the named cage center. Keep inputs fixed until cleanup. Preserve whitelists on rearm.
+Timing defaults assume the last overlap occurs before cleanup. If reads run late, extend the read window and keep RUN rearm at least 4 s beyond cleanup.
+
+=== TRIGGER GROUPS ===
+
+=== 0001 | SET_A0 | UUID_018 ===
+Description | Store A across all branches.
+Input       | E interaction
+Output      | A = 0 | displays unchanged
+Linked      | A0 (UUID_024), A1 (UUID_025)
+Settings    | Bots enabled = A0 | disabled = A1 | immediate rearm
+
+=== 0002 | SET_A1 | UUID_019 ===
+Description | Store A across all branches.
+Input       | E interaction
+Output      | A = 1 | displays unchanged
+Linked      | A0 (UUID_024), A1 (UUID_025)
+Settings    | Bots enabled = A1 | disabled = A0 | immediate rearm
+
+=== 0003 | SET_B0 | UUID_020 ===
+Description | Store B across all branches.
+Input       | E interaction
+Output      | B = 0 | displays unchanged
+Linked      | B00 (UUID_026), B01 (UUID_027), B10 (UUID_028), B11 (UUID_029)
+Settings    | Bots enabled = B00, B10 | disabled = B01, B11 | immediate rearm
+
+=== 0004 | SET_B1 | UUID_021 ===
+Description | Store B across all branches.
+Input       | E interaction
+Output      | B = 1 | displays unchanged
+Linked      | B00 (UUID_026), B01 (UUID_027), B10 (UUID_028), B11 (UUID_029)
+Settings    | Bots enabled = B01, B11 | disabled = B00, B10 | immediate rearm
+
+=== 0005 | SET_C0 | UUID_022 ===
+Description | Store C across all branches.
+Input       | E interaction
+Output      | C = 0 | displays unchanged
+Linked      | C000 (UUID_030), C001 (UUID_031), C010 (UUID_032), C011 (UUID_033), C100 (UUID_034), C101 (UUID_035), C110 (UUID_036), C111 (UUID_037)
+Settings    | Bots enabled = C000, C010, C100, C110 | disabled = C001, C011, C101, C111 | immediate rearm
+
+=== 0006 | SET_C1 | UUID_023 ===
+Description | Store C across all branches.
+Input       | E interaction
+Output      | C = 1 | displays unchanged
+Linked      | C000 (UUID_030), C001 (UUID_031), C010 (UUID_032), C011 (UUID_033), C100 (UUID_034), C101 (UUID_035), C110 (UUID_036), C111 (UUID_037)
+Settings    | Bots enabled = C001, C011, C101, C111 | disabled = C000, C010, C100, C110 | immediate rearm
+
+=== 0007 | RUN | UUID_017 ===
+Description | Sample inputs once and schedule cleanup.
+Input       | E interaction
+Output      | A0 and A1 at BOT_A | park all sensors after 2 s
+Linked      | A0 (UUID_024), A1 (UUID_025), B00 (UUID_026), B01 (UUID_027), B10 (UUID_028), B11 (UUID_029), C000 (UUID_030), C001 (UUID_031), C010 (UUID_032), C011 (UUID_033), C100 (UUID_034), C101 (UUID_035), C110 (UUID_036), C111 (UUID_037)
+Settings    | Move to CAGE_A center | rearm after 6 s
+
+=== 0008 | A0 | UUID_024 ===
+Description | Read B for prefix 0.
+Input       | BOT_A overlap | A = 0
+Output      | B00 and B01 at BOT_B | displays unchanged
+Linked      | CAGE_A, BOT_A, CAGE_B, BOT_B, B00 (UUID_026), B01 (UUID_027)
+Settings    | Bots controlled by SET_A0 | rearm after 3 s
+
+=== 0009 | A1 | UUID_025 ===
+Description | Read B for prefix 1.
+Input       | BOT_A overlap | A = 1
+Output      | B10 and B11 at BOT_B | displays unchanged
+Linked      | CAGE_A, BOT_A, CAGE_B, BOT_B, B10 (UUID_028), B11 (UUID_029)
+Settings    | Bots controlled by SET_A1 | rearm after 3 s
+
+=== 0010 | B00 | UUID_026 ===
+Description | Read C for prefix 00.
+Input       | BOT_B overlap | AB = 00
+Output      | C000 and C001 at BOT_C | displays unchanged
+Linked      | CAGE_B, BOT_B, CAGE_C, BOT_C, C000 (UUID_030), C001 (UUID_031)
+Settings    | Bots controlled by SET_B0 | rearm after 3 s
+
+=== 0011 | B01 | UUID_027 ===
+Description | Read C for prefix 01.
+Input       | BOT_B overlap | AB = 01
+Output      | C010 and C011 at BOT_C | displays unchanged
+Linked      | CAGE_B, BOT_B, CAGE_C, BOT_C, C010 (UUID_032), C011 (UUID_033)
+Settings    | Bots controlled by SET_B1 | rearm after 3 s
+
+=== 0012 | B10 | UUID_028 ===
+Description | Read C for prefix 10.
+Input       | BOT_B overlap | AB = 10
+Output      | C100 and C101 at BOT_C | displays unchanged
+Linked      | CAGE_B, BOT_B, CAGE_C, BOT_C, C100 (UUID_034), C101 (UUID_035)
+Settings    | Bots controlled by SET_B0 | rearm after 3 s
+
+=== 0013 | B11 | UUID_029 ===
+Description | Read C for prefix 11.
+Input       | BOT_B overlap | AB = 11
+Output      | C110 and C111 at BOT_C | displays unchanged
+Linked      | CAGE_B, BOT_B, CAGE_C, BOT_C, C110 (UUID_036), C111 (UUID_037)
+Settings    | Bots controlled by SET_B1 | rearm after 3 s
+
+=== 0014 | C000 | UUID_030 ===
+Description | Write the result for 000.
+Input       | BOT_C overlap | ABC = 000
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C0 | rearm after 3 s
+
+=== 0015 | C001 | UUID_031 ===
+Description | Write the result for 001.
+Input       | BOT_C overlap | ABC = 001
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C1 | rearm after 3 s
+
+=== 0016 | C010 | UUID_032 ===
+Description | Write the result for 010.
+Input       | BOT_C overlap | ABC = 010
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C0 | rearm after 3 s
+
+=== 0017 | C011 | UUID_033 ===
+Description | Write the result for 011.
+Input       | BOT_C overlap | ABC = 011
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C1 | rearm after 3 s
+
+=== 0018 | C100 | UUID_034 ===
+Description | Write the result for 100.
+Input       | BOT_C overlap | ABC = 100
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C0 | rearm after 3 s
+
+=== 0019 | C101 | UUID_035 ===
+Description | Write the result for 101.
+Input       | BOT_C overlap | ABC = 101
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C1 | rearm after 3 s
+
+=== 0020 | C110 | UUID_036 ===
+Description | Write the result for 110.
+Input       | BOT_C overlap | ABC = 110
+Output      | Y = 1 / green
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C0 | rearm after 3 s
+
+=== 0021 | C111 | UUID_037 ===
+Description | Write the result for 111.
+Input       | BOT_C overlap | ABC = 111
+Output      | Y = 0 / red
+Linked      | CAGE_C, BOT_C, Y (UUID_016)
+Settings    | Bots controlled by SET_C1 | rearm after 3 s
