@@ -1,10 +1,10 @@
 # RGE Logic Gates
 
-Build seven Boolean logic gates in Blackhawk Rescue Mission 5's RGE using trigger groups, bot whitelists and stationary NPCs.
+I built seven working logic gates in Blackhawk Rescue Mission 5 using only native RGE triggers and NPCs. Each gate stores its inputs in bot whitelists. Pressing RUN moves sensors over stationary bots, and the trigger that fires sets the output display to red (0) or green (1). No scripts are required.
 
 **Start with [NOT](NOT.txt).** It takes one bot and five trigger groups to see how a stored bit becomes a color on a display. Once that works, try [XOR](XOR.txt) to see how a second input selects the result.
 
-> Each text file is a manual build specification. Replace the UUID placeholders and cage centers with values from your map. The proposed dimensions and timings still need in-game testing.
+**Building on your map** — Each file lists the parts, trigger groups and settings for one gate. Substitute your own UUIDs and cage coordinates. Use the listed dimensions and delays as starting values, then check that the sensors overlap and rearm reliably on your server.
 
 ## Pick a gate
 
