@@ -1,0 +1,4 @@
+__pycache__/
+*-runs/
+command-runner-settings.json
+.venv/
