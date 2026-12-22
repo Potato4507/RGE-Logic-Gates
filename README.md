@@ -4,7 +4,7 @@
 
 Each file contains the complete build, including parts, NPC placement, initial settings, trigger groups and a truth table. Choose any build independently.
 
-[RGE macro and file formats](macro/) · Windows setup, hotkeys and a two-button example.
+[RGE macro and file formats](macro/) · Windows setup, hotkeys and file validation.
 
 ## Build directory
 
