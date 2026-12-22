@@ -4,7 +4,11 @@
 
 Each file contains the complete build, including parts, NPC placement, initial settings, trigger groups and a truth table. Choose any build independently.
 
-[RGE macro and file formats](macro/) · Windows setup, hotkeys and file validation.
+## RGE macro
+
+The optional Windows macro submits setup commands and fills in executable rows for existing trigger groups. It reads plain-text command files. The gates run on their own once installed.
+
+[Get the macro and see setup instructions, file formats and hotkeys](macro/)
 
 ## Build directory
 
